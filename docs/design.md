@@ -94,7 +94,26 @@
 
 | 구분 | 대상 |
 |---|---|
-| 파인튜닝 모델 | EXAONE, Mi:dm, (미정 1종) |
+| 파인튜닝 모델 | EXAONE 3.5 7.8B Instruct (LG), Mi:dm 2.0 Base 11.5B Instruct (KT), Kanana 1.5 8B Instruct (카카오) |
 | 기준선 | 조회 방식(작업명별 최빈 위험요인·대책), 원본 모델 few-shot |
 
 모든 모델은 같은 데이터·같은 프롬프트 내용·같은 판정기로 비교하며, 하이퍼파라미터 조정은 evaluation 세트로만 하고 test는 마지막에 한 번만 사용한다.
+
+### 모델 상세
+
+| 모델 | Hugging Face ID | 크기 | 저장 dtype | 구조 | 라이선스 |
+|---|---|---|---|---|---|
+| EXAONE 3.5 7.8B Instruct | `LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct` | 7.8B | float32 | 자체 구조 (`trust_remote_code`) | EXAONE 라이선스 (비상업) |
+| Mi:dm 2.0 Base Instruct | `K-intelligence/Midm-2.0-Base-Instruct` | 11.5B | bfloat16 | Llama | MIT |
+| Kanana 1.5 8B Instruct | `kakaocorp/kanana-1.5-8b-instruct-2505` | 8.0B | bfloat16 | Llama | Apache 2.0 |
+
+## 8. 실험 환경
+
+| 항목 | 내용 |
+|---|---|
+| 환경 | Google Colab, NVIDIA T4 (VRAM 16GB) |
+| 제약 | T4(compute capability 7.5)는 bf16을 하드웨어로 지원하지 않음 → fp16 연산만 가능 |
+| 학습 방식 | QLoRA: 4bit NF4 양자화(double quant) + fp16 연산(`bnb_4bit_compute_dtype=float16`) + fp16 autocast·GradScaler |
+| 메모리 절약 | gradient checkpointing, 배치 1 |
+| 세션 대비 | Colab 세션 끊김에 대비해 Google Drive에 체크포인트를 주기적으로 저장하고 이어서 학습 |
+| 체크포인트 선택 | evaluation 세트 loss 기준. 생성 평가는 선택된 체크포인트로 마지막에 한 번 |

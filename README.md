@@ -9,7 +9,8 @@
 | 입력 | 공종 + 작업명, 작업상황 |
 | 출력 | 재해종류, 기인물, 유해위험요인, 위험성 감소대책(여러 개) |
 | 방식 | QLoRA / LoRA 파인튜닝 |
-| 비교 모델 | EXAONE, Mi:dm, (미정 1종) |
+| 비교 모델 | EXAONE 3.5 7.8B, Mi:dm 2.0 Base 11.5B, Kanana 1.5 8B |
+| 환경 | Google Colab T4 (16GB, bf16 미지원) → 4bit QLoRA + fp16 연산 |
 
 ## 데이터
 
@@ -25,13 +26,34 @@
 | 위험성 감소대책 | 집합 매칭 F1 |
 | 유해위험요인 | Rubric (5 / 3 / 1점) |
 
+## 사전 검증: fp16 스모크 테스트
+
+T4는 bf16을 지원하지 않아, bf16으로 학습된 모델을 fp16으로 학습할 수 있는지 먼저 확인했다.
+
+| 모델 | 판정 | fp16 여유 | 학습 최대 메모리 | 속도 |
+|---|---|---|---|---|
+| Mi:dm 2.0 Base 11.5B | PASS | 8.2배 | 12.68GB | 4.75초/스텝 |
+| Kanana 1.5 8B | PASS | 59.1배 | 9.51GB | 1.81초/스텝 |
+| EXAONE 3.5 7.8B | 생략 | - | - | - |
+
+EXAONE 3.5 7.8B는 [이전 실습](https://github.com/sycho73/EXAONE3.5-finetuning-QLoRA_prac2026)에서 같은 T4 환경으로 QLoRA 파인튜닝을 완료해 생략했다.
+
+자세한 방법·결과·코드는 [experiments/01_fp16_smoke_test](experiments/01_fp16_smoke_test/) 참고.
+
 ## 문서
 
 - [기본 설계](docs/design.md)
 
+## 실험
+
+| 번호 | 실험 | 내용 |
+|---|---|---|
+| 01 | [fp16 스모크 테스트](experiments/01_fp16_smoke_test/) | T4(fp16)에서 모델별 QLoRA 학습 가능 여부 확인 |
+
 ## 진행 상황
 
 - [x] 설계
+- [x] fp16 스모크 테스트 (Mi:dm, Kanana / EXAONE은 이전 실습으로 갈음)
 - [ ] 전처리 (정제·분할)
 - [ ] 작업상황 라벨링 (시범 30건 → 전체)
 - [ ] 기준선 측정

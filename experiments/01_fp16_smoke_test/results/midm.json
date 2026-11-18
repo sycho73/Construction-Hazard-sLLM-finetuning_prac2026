@@ -1,0 +1,26 @@
+{
+  "model": "K-intelligence/Midm-2.0-Base-Instruct",
+  "load_sec": 481.6,
+  "mem_after_load_gb": 7.04,
+  "forward_finite": true,
+  "max_activation": 8020.0,
+  "fp16_headroom_x": 8.2,
+  "generation_ok_before": true,
+  "train_sec_per_step": 4.75,
+  "peak_mem_train_gb": 12.68,
+  "train_nan_steps": 0,
+  "grad_overflow_skips": 1,
+  "loss_first5": 2.9983,
+  "loss_last5": 0.1129,
+  "generation_ok_after": true,
+  "checks": {
+    "순전파 inf/NaN 없음": true,
+    "활성값 여유 4배 이상": true,
+    "학습 NaN 스텝 없음": true,
+    "loss 감소": true,
+    "학습 전 생성 정상": true,
+    "학습 후 생성 정상": true,
+    "T4 메모리 안 (15GB 미만)": true
+  },
+  "verdict": "PASS"
+}

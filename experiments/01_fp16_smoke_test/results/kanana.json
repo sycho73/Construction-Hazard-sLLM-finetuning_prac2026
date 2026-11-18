@@ -1,0 +1,26 @@
+{
+  "model": "kakaocorp/kanana-1.5-8b-instruct-2505",
+  "load_sec": 330.1,
+  "mem_after_load_gb": 5.32,
+  "forward_finite": true,
+  "max_activation": 1108.0,
+  "fp16_headroom_x": 59.1,
+  "generation_ok_before": true,
+  "train_sec_per_step": 1.81,
+  "peak_mem_train_gb": 9.51,
+  "train_nan_steps": 0,
+  "grad_overflow_skips": 2,
+  "loss_first5": 2.645,
+  "loss_last5": 0.2064,
+  "generation_ok_after": true,
+  "checks": {
+    "순전파 inf/NaN 없음": true,
+    "활성값 여유 4배 이상": true,
+    "학습 NaN 스텝 없음": true,
+    "loss 감소": true,
+    "학습 전 생성 정상": true,
+    "학습 후 생성 정상": true,
+    "T4 메모리 안 (15GB 미만)": true
+  },
+  "verdict": "PASS"
+}
