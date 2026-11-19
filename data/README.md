@@ -13,6 +13,7 @@
 | `raw/` | 원본 xlsx (공공데이터포털에서 직접 내려받아 넣기) | X |
 | `interim/cases.jsonl` | 전처리 결과 (`src/preprocess.py` 출력) | X |
 | `interim/labels.jsonl` | 작업상황 라벨링 결과 (`src/label_situation.py` 출력) | X |
+| `processed/{train,evaluation,test}.jsonl` | 학습용 파일 (`src/build_dataset.py` 출력) | X |
 
 데이터는 원본·가공물 모두 커밋 X. 원본을 받아 `raw/`에 넣은 뒤 아래 순서로 다시 만들 수 있다.
 
@@ -20,6 +21,7 @@
 pip install openpyxl anthropic
 python src/preprocess.py                 # → interim/cases.jsonl
 python src/label_situation.py --all      # → interim/labels.jsonl (ANTHROPIC_API_KEY 필요)
+python src/build_dataset.py              # → processed/{train,evaluation,test}.jsonl
 ```
 
 - 원본 파일명: `한국산업안전보건공단_산업재해 고위험요인(SIF) 아카이브_20260401.xlsx`
@@ -41,3 +43,10 @@ python src/label_situation.py --all      # → interim/labels.jsonl (ANTHROPIC_A
 | meta.연번, meta.단위작업명 | 원본 열 (학습에는 쓰지 않음) |
 | meta.year | 재해개요에서 추출한 발생 연도 (분할 기준) |
 | meta.재해개요 | 원본 열. 작업상황 라벨링의 원천 |
+
+## processed/*.jsonl 필드
+
+cases.jsonl과 같은 구조에서 두 가지만 다르다.
+
+- `input.작업상황`: 라벨링 결과로 채움
+- `meta`: 연번, year, 단위작업명만 남김. 재해개요는 사고 경위가 그대로 드러나 학습·평가 입력에 섞이면 안 되므로 뺀다.

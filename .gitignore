@@ -1,6 +1,7 @@
 # 데이터는 원본·가공물 모두 커밋하지 않음 — data/README.md 참고
 data/raw/
 data/interim/
+data/processed/
 
 # API 키
 .env
