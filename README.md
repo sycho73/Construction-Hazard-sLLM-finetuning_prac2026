@@ -17,6 +17,7 @@
 - 원천: 한국산업안전보건공단 산업재해 고위험요인(SIF) 아카이브(2026-04-01), 건설업 시트
 - 건수: 3,446건 (원인미상 제외)
 - 분할: 연도 기준 train 2,745 (2013\~2021) / evaluation 371 (2022) / test 330 (2023\~2024)
+- 라이선스: 공공누리 제3유형(출처표시, 변경금지). 데이터는 레포에 포함하지 않으며, 원본을 내려받아 코드로 재생성 ([data/README.md](data/README.md))
 
 ## 평가
 
@@ -28,7 +29,7 @@
 
 ## 사전 검증: fp16 스모크 테스트
 
-T4는 bf16을 지원하지 않아, bf16으로 학습된 모델을 fp16으로 학습할 수 있는지 먼저 확인했다.
+T4는 bf16을 지원하지 않아, bf16으로 학습된 모델을 fp16으로 학습할 수 있는지 먼저 확인
 
 | 모델 | 판정 | fp16 여유 | 학습 최대 메모리 | 속도 |
 |---|---|---|---|---|
@@ -36,9 +37,9 @@ T4는 bf16을 지원하지 않아, bf16으로 학습된 모델을 fp16으로 학
 | Kanana 1.5 8B | PASS | 59.1배 | 9.51GB | 1.81초/스텝 |
 | EXAONE 3.5 7.8B | 생략 | - | - | - |
 
-EXAONE 3.5 7.8B는 [이전 실습](https://github.com/sycho73/EXAONE3.5-finetuning-QLoRA_prac2026)에서 같은 T4 환경으로 QLoRA 파인튜닝을 완료해 생략했다.
+EXAONE 3.5 7.8B는 [이전 실습](https://github.com/sycho73/EXAONE3.5-finetuning-QLoRA_prac2026)에서 같은 T4 환경으로 QLoRA 파인튜닝을 완료해 생략
 
-자세한 방법·결과·코드는 [experiments/01_fp16_smoke_test](experiments/01_fp16_smoke_test/) 참고.
+자세한 방법·결과·코드는 [experiments/01_fp16_smoke_test](experiments/01_fp16_smoke_test/) 참고
 
 ## 문서
 
@@ -54,7 +55,7 @@ EXAONE 3.5 7.8B는 [이전 실습](https://github.com/sycho73/EXAONE3.5-finetuni
 
 - [x] 설계
 - [x] fp16 스모크 테스트 (Mi:dm, Kanana / EXAONE은 이전 실습으로 갈음)
-- [ ] 전처리 (정제·분할)
+- [x] 전처리 (정제·분할)
 - [ ] 작업상황 라벨링 (시범 30건 → 전체)
 - [ ] 기준선 측정
 - [ ] 모델별 파인튜닝 및 비교
