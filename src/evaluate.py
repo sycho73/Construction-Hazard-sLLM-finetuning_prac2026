@@ -10,7 +10,8 @@ predictions.jsonl 한 줄 형식 (모든 방식 공통):
 - 재해종류, 기인물: macro-F1 (정답 1개, 값 완전일치). 참고로 정확도도 함께 낸다.
 - 위험성감소대책: 집합 매칭 F1. LLM이 정답·예측 대책 쌍마다 같은 조치인지 판정하고,
   정답 하나와 예측 하나가 한 번씩만 짝지어지도록 최대 매칭을 구해 정밀도·재현율·F1을 사례별로 낸 뒤 평균한다.
-- 유해위험요인: LLM 루브릭 5/3/1점 평균 (예측이 null이면 채점하지 않음).
+- 유해위험요인: LLM 루브릭 5/3/1점 평균. 방식 자체가 유해위험요인을 내지 않으면(전부 null, 예: 조회 참고선)
+  채점하지 않고, 내야 하는데 빈 사례는 최저점 1점으로 센다(형식 위반이 평균에서 빠져 점수가 오르지 않도록).
 - 위 지표를 test 전체와 'train에 없던 그룹키(단위작업명, 기인물, 재해종류)' 사례로 나눠 낸다.
 
 출력: 예측 파일과 같은 폴더의 metrics.json (숫자만 있어 커밋 가능)
@@ -210,6 +211,12 @@ def main() -> None:
     seen_keys = {key(c) for c in read_jsonl(DATA / "train.jsonl")}
 
     judge = Judge()
+    produces_hazard = any(p.get("유해위험요인") for p in preds.values())
+
+    def hazard_score(gold: dict, pred: dict) -> int | None:
+        if not produces_hazard:
+            return None
+        return judge.hazard(gold, pred) if pred.get("유해위험요인") else 1
 
     def score(c: dict) -> dict:
         gold, pred = c["output"], preds[c["case_id"]]
@@ -218,7 +225,7 @@ def main() -> None:
             "pred": pred,
             "unseen": key(c) not in seen_keys,
             "measures": judge.measures(gold["위험성감소대책"], pred.get("위험성감소대책") or []),
-            "hazard": judge.hazard(gold, pred) if pred.get("유해위험요인") else None,
+            "hazard": hazard_score(gold, pred),
         }
 
     with ThreadPoolExecutor(args.workers) as pool:

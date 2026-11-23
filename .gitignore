@@ -2,8 +2,9 @@
 data/raw/
 data/interim/
 data/processed/
-# 모델 예측 원문은 데이터 파생물 — metrics.json(숫자)만 커밋
+# 모델 예측·생성 원문은 사례별 내용이라 커밋 안 함 — metrics.json(숫자)만 커밋
 outputs/**/predictions.jsonl
+outputs/**/raw.jsonl
 
 # API 키
 .env
