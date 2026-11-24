@@ -1,0 +1,52 @@
+{
+  "predictions": "outputs/fewshot_midm/test/predictions.jsonl",
+  "split": "test",
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt_sha": {
+      "measures": "1095fb48b1ff",
+      "hazard": "bf126e392a17"
+    }
+  },
+  "all": {
+    "n": 330,
+    "재해종류": {
+      "macro_f1": 0.2638,
+      "accuracy": 0.6485
+    },
+    "기인물": {
+      "macro_f1": 0.1613,
+      "accuracy": 0.3606
+    },
+    "위험성감소대책": {
+      "precision": 0.4278,
+      "recall": 0.3948,
+      "f1": 0.4003
+    },
+    "유해위험요인": {
+      "rubric_mean": 2.8121,
+      "n_scored": 330
+    }
+  },
+  "unseen_group": {
+    "n": 66,
+    "재해종류": {
+      "macro_f1": 0.3,
+      "accuracy": 0.4091
+    },
+    "기인물": {
+      "macro_f1": 0.1442,
+      "accuracy": 0.2273
+    },
+    "위험성감소대책": {
+      "precision": 0.399,
+      "recall": 0.4106,
+      "f1": 0.3946
+    },
+    "유해위험요인": {
+      "rubric_mean": 2.5152,
+      "n_scored": 66
+    }
+  }
+}
