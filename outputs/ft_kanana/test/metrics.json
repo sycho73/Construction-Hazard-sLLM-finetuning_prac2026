@@ -1,0 +1,52 @@
+{
+  "predictions": "outputs/ft_kanana/test/predictions.jsonl",
+  "split": "test",
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt_sha": {
+      "measures": "1095fb48b1ff",
+      "hazard": "bf126e392a17"
+    }
+  },
+  "all": {
+    "n": 330,
+    "재해종류": {
+      "macro_f1": 0.5442,
+      "accuracy": 0.7818
+    },
+    "기인물": {
+      "macro_f1": 0.5617,
+      "accuracy": 0.6848
+    },
+    "위험성감소대책": {
+      "precision": 0.6378,
+      "recall": 0.6249,
+      "f1": 0.624
+    },
+    "유해위험요인": {
+      "rubric_mean": 3.4061,
+      "n_scored": 330
+    }
+  },
+  "unseen_group": {
+    "n": 66,
+    "재해종류": {
+      "macro_f1": 0.4766,
+      "accuracy": 0.5758
+    },
+    "기인물": {
+      "macro_f1": 0.3812,
+      "accuracy": 0.4545
+    },
+    "위험성감소대책": {
+      "precision": 0.4268,
+      "recall": 0.3768,
+      "f1": 0.3923
+    },
+    "유해위험요인": {
+      "rubric_mean": 2.5152,
+      "n_scored": 66
+    }
+  }
+}
