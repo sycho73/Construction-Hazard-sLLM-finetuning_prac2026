@@ -56,6 +56,23 @@ EXAONE 3.5 7.8B는 [이전 실습](https://github.com/sycho73/EXAONE3.5-finetuni
 
 자세한 방법·결과·코드는 [experiments/02_fewshot_baseline](experiments/02_fewshot_baseline/) 참고
 
+## 파인튜닝 결과
+
+세 모델을 train 2,745건으로 QLoRA 파인튜닝(2에폭, evaluation loss 최저 어댑터)한 뒤, 기준선과 같은 test 330건·같은 채점기로 측정
+
+| 방식 | 재해종류 macro-F1 | 기인물 macro-F1 | 대책 매칭 F1 | 유해위험요인 (1~5) |
+|---|---|---|---|---|
+| 조회 (참고선) | 0.193 | 0.189 | 0.362 | - |
+| few-shot 최고 (Mi:dm) | 0.264 | 0.161 | 0.400 | 2.81 |
+| 파인튜닝 EXAONE 3.5 7.8B | **0.616** | 0.548 | 0.634 | 3.25 |
+| 파인튜닝 Mi:dm 2.0 Base 11.5B | 0.535 | **0.594** | **0.652** | 3.25 |
+| 파인튜닝 Kanana 1.5 8B | 0.544 | 0.562 | 0.624 | **3.41** |
+
+- 세 모델 모두 모든 지표에서 few-shot과 조회를 넘었고, 학습 후 모델 간 차이는 작음(지표마다 1위가 다름)
+- 대책은 학습 데이터의 표준 대책 문장을 골라 쓰는 방식으로 맞힘. 처음 보는 유형(66건)에서는 이득이 줄어듦(Mi:dm 대책 F1 0.652 → 0.483)
+
+자세한 방법·결과·코드는 [experiments/03_qlora_finetune](experiments/03_qlora_finetune/) 참고
+
 ## 문서
 
 - [기본 설계](docs/design.md)
@@ -66,6 +83,7 @@ EXAONE 3.5 7.8B는 [이전 실습](https://github.com/sycho73/EXAONE3.5-finetuni
 |---|---|---|
 | 01 | [fp16 스모크 테스트](experiments/01_fp16_smoke_test/) | T4(fp16)에서 모델별 QLoRA 학습 가능 여부 확인 |
 | 02 | [few-shot 기준선](experiments/02_fewshot_baseline/) | 학습 전 원본 모델 3종과 조회 참고선의 test 성능 측정 |
+| 03 | [QLoRA 파인튜닝](experiments/03_qlora_finetune/) | 3종 QLoRA 파인튜닝 후 같은 test로 기준선과 비교 |
 
 ## 진행 상황
 
@@ -74,4 +92,4 @@ EXAONE 3.5 7.8B는 [이전 실습](https://github.com/sycho73/EXAONE3.5-finetuni
 - [x] 전처리 (정제·분할)
 - [x] 작업상황 라벨링 (시범 30건 → 전체)
 - [x] 기준선 측정 (few-shot 3종 + 조회 참고선)
-- [ ] 모델별 파인튜닝 및 비교
+- [x] 모델별 파인튜닝 및 비교
