@@ -70,6 +70,7 @@ EXAONE 3.5 7.8B는 [이전 실습](https://github.com/sycho73/EXAONE3.5-finetuni
 
 - 세 모델 모두 모든 지표에서 few-shot과 조회를 넘었고, 학습 후 모델 간 차이는 작음(지표마다 1위가 다름)
 - 대책은 학습 데이터의 표준 대책 문장을 골라 쓰는 방식으로 맞힘. 처음 보는 유형(66건)에서는 이득이 줄어듦(Mi:dm 대책 F1 0.652 → 0.483)
+- 결론: 기존 유형에서는 재해종류·기인물·대책이 세 모델 비슷하고 유해위험요인 서술은 Kanana가 우세, 처음 보는 유형의 대책은 Mi:dm이 우세(짝지은 부트스트랩 95% 구간 기준). EXAONE의 재해종류 1위는 test 1건짜리 분류 차이로 우연 범위
 
 자세한 방법·결과·코드는 [experiments/03_qlora_finetune](experiments/03_qlora_finetune/) 참고
 
